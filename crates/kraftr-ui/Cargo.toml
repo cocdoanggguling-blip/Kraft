@@ -10,8 +10,8 @@ crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 kraftr-core = { path = "../kraftr-core" }
-eframe = { version = "0.30", default-features = false, features = ["glow", "android-game-activity"] }
-egui = "0.30"
+eframe = { version = "0.31", default-features = false, features = ["glow", "default_fonts", "android-game-activity"] }
+egui = "0.31"
 tokio.workspace = true
 reqwest.workspace = true
 serde.workspace = true
@@ -20,7 +20,7 @@ log.workspace = true
 chrono.workspace = true
 
 [target.'cfg(target_os = "android")'.dependencies]
-android-activity = { version = "0.6", features = ["game-activity"] }
+winit = { version = "0.30", features = ["android-game-activity"] }
 android_logger = "0.14"
 jni = "0.21"
 ndk-context = "0.1"

@@ -118,7 +118,7 @@ pub extern "system" fn Java_com_kraftr_launcher_JvmBridge_nativeSetSurface(
 ) {
     #[cfg(target_os = "android")]
     unsafe {
-        let win = ndk_sys::ANativeWindow_fromSurface(env.get_raw(), surface.as_raw());
+        let win = ndk_sys::ANativeWindow_fromSurface(env.get_raw().cast(), surface.as_raw().cast());
         if !win.is_null() {
             if width > 0 && height > 0 {
                 ndk_sys::ANativeWindow_setBuffersGeometry(
