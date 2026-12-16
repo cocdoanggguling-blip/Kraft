@@ -173,7 +173,7 @@ export function CiAndToolsLab({ onOpenFile }: CiAndToolsLabProps) {
             <p className="text-xs font-mono text-emerald-400">Step 3</p>
             <p className="font-medium text-slate-100 mt-1">Gradle APK Packaging</p>
             <p className="text-xs text-slate-400 mt-1">
-              Packages <span className="font-mono">libkraftr_ui.so</span> & <span className="font-mono">libkraftr_jni.so</span> into APK.
+              Packages <span className="font-mono">libkraftr_jni.so</span> & <span className="font-mono">libglfw.so</span> into APK.
             </p>
           </div>
           <div className="border border-slate-800 rounded-xl p-4 bg-slate-900/60">

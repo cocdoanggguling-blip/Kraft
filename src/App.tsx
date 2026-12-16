@@ -145,7 +145,7 @@ export default function App() {
             </h1>
             <p className="text-sm text-slate-400 max-w-2xl">
               Repository companion for <span className="font-mono text-slate-300">com.kraftr.launcher</span>.
-              The Android APK itself is compiled natively from Rust (<span className="font-mono">egui</span> + <span className="font-mono">GameActivity</span> + JNI) via Android NDK and GitHub Actions, with zero WebView.
+              The Android APK pairs a native Android Material 3 host with the Rust engine (<span className="font-mono">libkraftr_jni.so</span> + <span className="font-mono">libglfw.so</span>) via Android NDK and GitHub Actions, with zero WebView.
             </p>
           </div>
 

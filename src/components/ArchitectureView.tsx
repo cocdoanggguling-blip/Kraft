@@ -5,10 +5,10 @@ interface ArchitectureViewProps {
 const LAYERS = [
   {
     step: '01',
-    title: 'Native Rust Launcher UI (GameActivity + egui)',
-    file: 'crates/kraftr-ui/src/app.rs',
+    title: 'Native Android Material 3 Host + KraftrNative JNI',
+    file: 'android/app/src/main/kotlin/com/kraftr/launcher/MainActivity.kt',
     summary:
-      'Runs natively on Android OpenGL ES via android-activity (GameActivity) and eframe/glow with zero WebView. Renders Dashboard, Versions, Mods & Packs, Touch Controls Editor, Settings, and Downloads.',
+      'Crash-proof native Android AppCompatActivity with zero WebView. Renders Play, Versions, Mods, Controls Editor, Settings, and Logs tabs backed directly by Rust kraftr-core via KraftrNative JNI.',
   },
   {
     step: '02',
@@ -19,17 +19,17 @@ const LAYERS = [
   },
   {
     step: '03',
-    title: 'Isolated :game Android Process & ANativeWindow Bridge',
-    file: 'android/app/src/main/kotlin/com/kraftr/launcher/MinecraftGameActivity.kt',
+    title: 'Rust Android EGL & ANativeWindow GLFW Shim (libglfw.so)',
+    file: 'crates/kraftr-glfw/src/lib.rs',
     summary:
-      'Launches Minecraft in a dedicated Android :game process with SurfaceView, custom touch overlay Canvas, and forwards multi-touch joystick, buttons, and relative camera motion through JNI.',
+      'Implements the GLFW 3 C ABI in pure Rust backed by libEGL.so, libGLESv2.so, and libkraftr_jni.so surface/input symbols so LWJGL 3 renders Minecraft natively onto the Android SurfaceView.',
   },
   {
     step: '04',
-    title: 'NDK JNI Bridge & Dynamic JVM Execution (libjli.so)',
+    title: 'Isolated :game Process, Preloaded libjvm.so & JLI_Launch',
     file: 'crates/kraftr-jni/src/lib.rs',
     summary:
-      'Binds ANativeWindow_fromSurface, configures renderer environment variables (GL4ES, VirGL, Zink Vulkan, ANGLE), redirects stdout/stderr pipes to logs, and invokes JLI_Launch via libloading.',
+      'Binds ANativeWindow_fromSurface, configures renderer overrides (GL4ES, VirGL, Zink Vulkan, ANGLE), redirects stdout/stderr pipes, preloads libjvm.so with RTLD_GLOBAL, and invokes JLI_Launch.',
   },
 ];
 

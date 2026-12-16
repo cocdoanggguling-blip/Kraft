@@ -10,7 +10,7 @@ const PORT = 3000;
 interface RepoFileEntry {
   path: string;
   name: string;
-  category: 'rust-core' | 'rust-jni' | 'rust-ui' | 'android' | 'ci' | 'config';
+  category: 'rust-core' | 'rust-jni' | 'rust-glfw' | 'android' | 'ci' | 'config';
   sizeBytes: number;
   lines: number;
 }
@@ -27,7 +27,7 @@ const INCLUDED_ROOTS = [
 function classifyPath(relPath: string): RepoFileEntry['category'] {
   if (relPath.startsWith('crates/kraftr-core/')) return 'rust-core';
   if (relPath.startsWith('crates/kraftr-jni/')) return 'rust-jni';
-  if (relPath.startsWith('crates/kraftr-ui/')) return 'rust-ui';
+  if (relPath.startsWith('crates/kraftr-glfw/')) return 'rust-glfw';
   if (relPath.startsWith('android/')) return 'android';
   if (relPath.startsWith('.github/')) return 'ci';
   return 'config';

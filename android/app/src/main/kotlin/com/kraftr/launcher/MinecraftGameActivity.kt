@@ -12,6 +12,7 @@ import android.view.SurfaceHolder
 import android.view.SurfaceView
 import android.view.View
 import android.widget.FrameLayout
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import org.json.JSONObject
 import java.io.File
@@ -34,6 +35,15 @@ class MinecraftGameActivity : AppCompatActivity(), SurfaceHolder.Callback {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        val previousHandler = Thread.getDefaultUncaughtExceptionHandler()
+        Thread.setDefaultUncaughtExceptionHandler { t, e ->
+            runCatching {
+                val logDir = File(filesDir, "kraftr/logs").apply { mkdirs() }
+                File(logDir, "game-crash.log").writeText(e.stackTraceToString())
+            }
+            previousHandler?.uncaughtException(t, e)
+        }
 
         launchPlanJson = intent.getStringExtra(EXTRA_LAUNCH_PLAN) ?: return finish()
         val touchLayoutJson = intent.getStringExtra(EXTRA_TOUCH_LAYOUT) ?: "{}"
@@ -67,6 +77,13 @@ class MinecraftGameActivity : AppCompatActivity(), SurfaceHolder.Callback {
             thread(name = "KraftrJVM", isDaemon = false) {
                 val exitCode = JvmBridge.nativeLaunchJvm(launchPlanJson)
                 runOnUiThread {
+                    if (exitCode != 0) {
+                        Toast.makeText(
+                            this,
+                            "Minecraft JVM exited with code $exitCode (check Logs tab)",
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
                     if (!isFinishing) {
                         finish()
                     }

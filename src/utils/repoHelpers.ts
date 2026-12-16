@@ -2,7 +2,7 @@ export type RepoCategory =
   | 'all'
   | 'rust-core'
   | 'rust-jni'
-  | 'rust-ui'
+  | 'rust-glfw'
   | 'android'
   | 'ci'
   | 'config';

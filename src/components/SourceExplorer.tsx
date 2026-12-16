@@ -20,7 +20,7 @@ const CATEGORY_OPTIONS: { id: RepoCategory; label: string }[] = [
   { id: 'all', label: 'All' },
   { id: 'rust-core', label: 'Rust Core' },
   { id: 'rust-jni', label: 'JNI Bridge' },
-  { id: 'rust-ui', label: 'Native UI' },
+  { id: 'rust-glfw', label: 'Rust GLFW' },
   { id: 'android', label: 'Android' },
   { id: 'ci', label: 'GitHub CI' },
 ];

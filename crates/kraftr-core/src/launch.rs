@@ -27,6 +27,7 @@ pub fn build_launch_plan(
     account: &OfflineAccount,
     effective: &VersionJson,
     runtime: &InstalledRuntime,
+    native_lib_dir: &std::path::Path,
     screen_size: (u32, u32),
 ) -> Result<LaunchPlan> {
     let resolution = profile.resolution.resolve(screen_size.0, screen_size.1);
@@ -58,14 +59,18 @@ pub fn build_launch_plan(
     let natives_dir = paths.version_dir(&effective.id).join("natives");
     std::fs::create_dir_all(&natives_dir)?;
 
+    let combined_lib_path = format!("{}:{}", native_lib_dir.display(), natives_dir.display());
+    let glfw_lib = native_lib_dir.join("libglfw.so");
+
     let mut jvm_args = vec![
         format!("-Xms{}M", (profile.ram_mb / 2).max(256)),
         format!("-Xmx{}M", profile.ram_mb.max(512)),
-        format!("-Djava.library.path={}", natives_dir.display()),
-        format!("-Dorg.lwjgl.librarypath={}", natives_dir.display()),
+        format!("-Djava.library.path={combined_lib_path}"),
+        format!("-Dorg.lwjgl.librarypath={combined_lib_path}"),
+        format!("-Dorg.lwjgl.glfw.libname={}", glfw_lib.display()),
         "-Duser.language=en".to_string(),
         "-Duser.home=".to_string() + &game_dir.display().to_string(),
-        "-Dorg.lwjgl.opengl.libname=".to_string() + profile.renderer.shared_library(),
+        "-Dorg.lwjgl.opengl.libname=libGLESv2.so".to_string(),
         "-Dfml.earlyprogresswindow=false".to_string(),
         "-Dminecraft.launcher.brand=Kraftr".to_string(),
         "-Dminecraft.launcher.version=0.1.0".to_string(),
@@ -115,10 +120,31 @@ pub fn build_launch_plan(
         resolution.1.to_string(),
     ];
 
+    let jli_parent = runtime
+        .libjli_path
+        .parent()
+        .map(|p| p.to_string_lossy().to_string())
+        .unwrap_or_default();
+    let jvm_parent = runtime
+        .libjvm_path
+        .parent()
+        .map(|p| p.to_string_lossy().to_string())
+        .unwrap_or_default();
+
     let mut env_vars = BTreeMap::new();
     env_vars.insert(
         "JAVA_HOME".to_string(),
         runtime.home_dir.to_string_lossy().to_string(),
+    );
+    env_vars.insert(
+        "LD_LIBRARY_PATH".to_string(),
+        format!(
+            "{}:{}:{}:{}",
+            native_lib_dir.display(),
+            natives_dir.display(),
+            jli_parent,
+            jvm_parent
+        ),
     );
     env_vars.insert(
         "HOME".to_string(),

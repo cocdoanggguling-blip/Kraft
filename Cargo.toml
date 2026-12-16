@@ -3,7 +3,7 @@ resolver = "2"
 members = [
     "crates/kraftr-core",
     "crates/kraftr-jni",
-    "crates/kraftr-ui",
+    "crates/kraftr-glfw",
 ]
 
 [workspace.package]

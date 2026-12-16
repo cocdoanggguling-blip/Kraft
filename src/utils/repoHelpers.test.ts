@@ -27,9 +27,11 @@ test('filterRepoFiles filters by category and search query', () => {
   const sample: RepoFileEntry[] = [
     { path: 'crates/kraftr-core/src/auth.rs', name: 'auth.rs', category: 'rust-core', sizeBytes: 1200, lines: 50 },
     { path: 'crates/kraftr-jni/src/lib.rs', name: 'lib.rs', category: 'rust-jni', sizeBytes: 3400, lines: 120 },
+    { path: 'crates/kraftr-glfw/src/lib.rs', name: 'lib.rs', category: 'rust-glfw', sizeBytes: 9000, lines: 300 },
     { path: '.github/workflows/android-apk.yml', name: 'android-apk.yml', category: 'ci', sizeBytes: 900, lines: 40 },
   ];
   assert.equal(filterRepoFiles(sample, 'rust-jni', '').length, 1);
+  assert.equal(filterRepoFiles(sample, 'rust-glfw', '').length, 1);
   assert.equal(filterRepoFiles(sample, 'all', 'auth').length, 1);
   assert.equal(filterRepoFiles(sample, 'android', '').length, 0);
 });
