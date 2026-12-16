@@ -125,7 +125,7 @@ pub extern "system" fn Java_com_kraftr_launcher_JvmBridge_nativeSetSurface(
                     win,
                     width,
                     height,
-                    ndk_sys::AHARDWAREBUFFER_FORMAT_R8G8B8A8_UNORM as i32,
+                    1, // WINDOW_FORMAT_RGBA_8888 / AHARDWAREBUFFER_FORMAT_R8G8B8A8_UNORM
                 );
             }
             let prev = ACTIVE_WINDOW.swap(win as *mut c_void, Ordering::AcqRel);
