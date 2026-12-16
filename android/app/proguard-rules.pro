@@ -1,0 +1,3 @@
+-keep class com.kraftr.launcher.JvmBridge { *; }
+-keep class com.kraftr.launcher.MainActivity { *; }
+-keep class com.kraftr.launcher.MinecraftGameActivity { *; }

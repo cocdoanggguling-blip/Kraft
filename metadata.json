@@ -1,0 +1,6 @@
+{
+  "name": "Kraftr — Native Rust Minecraft Java Launcher for Android",
+  "description": "PojavLauncher-inspired Minecraft Java Edition launcher written in Rust targeting native Android APK with NDK, JNI JVM bridge, OpenGL ES renderers, touch controls, and GitHub Actions APK builds.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

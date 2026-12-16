@@ -1,0 +1,26 @@
+[package]
+name = "kraftr-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "kraftr_ui"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+kraftr-core = { path = "../kraftr-core" }
+eframe = { version = "0.30", default-features = false, features = ["glow", "android-game-activity"] }
+egui = "0.30"
+tokio.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+log.workspace = true
+chrono.workspace = true
+
+[target.'cfg(target_os = "android")'.dependencies]
+android-activity = { version = "0.6", features = ["game-activity"] }
+android_logger = "0.14"
+jni = "0.21"
+ndk-context = "0.1"
