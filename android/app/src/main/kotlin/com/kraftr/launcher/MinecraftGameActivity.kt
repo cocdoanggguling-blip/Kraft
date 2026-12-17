@@ -14,6 +14,9 @@ import android.view.View
 import android.widget.FrameLayout
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import org.json.JSONObject
 import java.io.File
 import kotlin.concurrent.thread
@@ -68,6 +71,17 @@ class MinecraftGameActivity : AppCompatActivity(), SurfaceHolder.Callback {
         root.addView(gameSurface)
         root.addView(overlayView)
         setContentView(root)
+    }
+
+    // Immersive mode so the navigation bar does not cover the touch controls.
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (!hasFocus) return
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        WindowInsetsControllerCompat(window, window.decorView).apply {
+            systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            hide(WindowInsetsCompat.Type.systemBars())
+        }
     }
 
     override fun surfaceCreated(holder: SurfaceHolder) {
